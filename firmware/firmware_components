@@ -1,0 +1,7 @@
+Firmware “components”
+Item		Version
+Platform	espressif32 8.0.0
+Arduino core	3.3.12 (framework-arduinoespressif32 @ 4.30312.261116)
+Compiler	toolchain-riscv32-esp 14.2.0+20260121
+Upload tool	esptool 5.4.0
+Libraries	RadioLib 7.7.1, OneWire 2.3.8, DallasTemperature 4.0.6, TinyGPSPlus 1.1.0
