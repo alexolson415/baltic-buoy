@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Doc ID** | BB-LOG-003 |
-| **Revision** | Rev A |
+| **Revision** | Rev B |
 | **Project** | Baltic Buoy |
 | **Scope** | Filing BB-FW Rev B; closing unconfirmed workstation items; BB-FW Rev B §5a migration |
 | **Period covered** | 2 Dec 2026 (one session) |
@@ -71,6 +71,14 @@
 | 5 | `%u` / `uint32_t` format warnings in `bringup-esp32` | Format specifier carried over from BB-FW Rev A; `uint32_t` is `unsigned long` on this toolchain | Fixed in `c0108ff`. **BB-FW Rev B Step 5 still shows `%u`: procedure defect, to be corrected in Rev C** |
 | 6 | `DEPENDENCIES.txt` shows the platform requiring the framework at `~4.30312.0` | The platform manifest uses a patch-level range | Detected by `DEPENDENCIES.txt`; prevention via `platform_packages` pin proposed for Rev C |
 
+### Close-out (added Rev B)
+
+- BB-LOG-003 Rev A and the updated session-logs index committed and pushed as **`6d77ac2`**. `HEAD -> main, origin/main` confirmed. **Final state of this chat: `6d77ac2`, clean tree.**
+- Added a **"SUPERSEDED — DO NOT USE"** banner at the top of the claude.ai Doc "Baltic Buoy — Firmware Repo Setup Guide (BB-FW Rev A)", pointing to Rev B in the repo. The rest of the Doc is unchanged. Closes O-5.
+- Handover to the next chat written, then revised after a completeness check against this chat: added carried open items (§4) and lessons and pitfalls (§5), and expanded the attach list to include BB-LOG-001 Rev C and BB-LOG-003. Both handover files are stored privately in `~/Documents/baltic-buoy-private/handovers/`. They are kept out of the public repo by design.
+- Cleared all project files from `~/Downloads` after confirming each one was in the repo or superseded. The Downloads copy of `main.cpp` was the pre-fix `%u` version.
+- Decision: **start a new chat** for the next phase. This chat's length had degraded the assistant's recall of early detail, and that contributed to the BB-FW divergence. The handover plus the logs carry the state forward.
+
 ---
 
 ## Lessons learned
@@ -79,6 +87,8 @@
 2. **Read the build log for our own warnings, not just `[SUCCESS]`.** A green build can still carry defects in our code.
 3. **Pinning the platform doesn't pin everything under it.** Platform manifests use ranges internally, and the generated dependency list is what reveals them.
 4. **`git status` before `commit` is the inspection step.** Staged (from `git mv`/`git rm`) and unstaged (from `cp`) changes look different but are all collected by `git add -A`.
+5. **A log written before the session ends will miss the close-out.** File the log last, or plan for a close-out revision. (Added Rev B.)
+6. **Check a handover for completeness against the chat before relying on it.** The first draft carried state and next actions but not the lessons or the carried open items. (Added Rev B.)
 
 ---
 
@@ -92,7 +102,7 @@
 | O-2 | **Bring BB-BUP Rev A into `docs/procedures/`** as Markdown (currently a claude.ai artifact) | Step 4 |
 | O-3 | **Bring the 01–06 templates into `docs/templates/`** | Step 4. Current location of the handover-pack templates to be confirmed |
 | O-4 | BB-FW Rev C: correct Step 5 `%u` → `%lu`; add a `platform_packages` framework pin; absorb first-flash and first-C6 results | After O-1 |
-| O-5 | Mark the claude.ai Doc "BB-FW Rev A" as superseded by the repo's Rev B | Prevents use of a stale procedure |
+| O-5 | Mark the claude.ai Doc "BB-FW Rev A" as superseded by the repo's Rev B | **Closed (Rev B):** banner added 2 Dec 2026 |
 | O-6 | First C6 build: board ID present in platform 8.0.0; which USB port gives serial | BB-LOG-001 O-18 |
 | O-7 | First recorded test: clean tree → tag `fw-v0.1.0` → build and flash → banner → BB-TST-002 in `records/BB-001/` | Needs O-1 and the BB-TST template (O-3) |
 | O-8 | Carried from BB-LOG-001: UART debug path (O-7), DS18B20 on core 3.3.12 (O-8), USB cable on the tooling list (O-9), as-built config and MAC into the BOM and traveler (O-10), BB-BUP Rev B redlines (O-16) | |
@@ -104,3 +114,4 @@
 | Rev | Date | Change | By |
 |---|---|---|---|
 | A | 02 Dec 2026 | Initial issue | AO |
+| B | 02 Dec 2026 | Added the close-out section (filing commit `6d77ac2`, Rev A Doc superseded, handover revised and stored privately, Downloads cleared, new-chat decision); closed O-5; added lessons 5–6 | AO |
