@@ -1,0 +1,18 @@
+Resolving c3-bringup-esp32 dependencies...
+Platform espressif32 @ 8.0.0 (required: platformio/espressif32 @ 8.0.0)
+├── framework-arduinoespressif32 @ 4.30312.261116 (required: platformio/framework-arduinoespressif32 @ ~4.30312.0)
+├── framework-arduinoespressif32-esp32c3-libs @ 3.3.12 (required: platformio/framework-arduinoespressif32-esp32c3-libs @ ~3.3.12)
+├── tool-esptool @ 2.50400.0 (required: platformio/tool-esptool @ ~2.50400.0)
+├── tool-mkfatfs @ 2.0.1 (required: platformio/tool-mkfatfs @ ~2.0.0)
+├── tool-mklittlefs @ 1.203.210628 (required: platformio/tool-mklittlefs @ ~1.203.0)
+├── tool-mkspiffs @ 2.230.0 (required: platformio/tool-mkspiffs @ ~2.230.0)
+├── tool-riscv32-esp-elf-gdb @ 12.1.0+20221002 (required: espressif/tool-riscv32-esp-elf-gdb @ ~12.1.0)
+├── tool-xtensa-esp-elf-gdb @ 12.1.0+20221002 (required: espressif/tool-xtensa-esp-elf-gdb @ ~12.1.0)
+├── toolchain-riscv32-esp @ 14.2.0+20260121 (required: platformio/toolchain-riscv32-esp @ 14.2.0+20260121)
+└── toolchain-xtensa-esp-elf @ 14.2.0+20260121 (required: platformio/toolchain-xtensa-esp-elf @ 14.2.0+20260121)
+
+Libraries
+├── DallasTemperature @ 4.0.6 (required: milesburton/DallasTemperature @ 4.0.6)
+│   └── OneWire @ 2.3.8 (required: paulstoffregen/OneWire @ ^2.3.5)
+├── RadioLib @ 7.7.1 (required: jgromes/RadioLib @ 7.7.1)
+└── TinyGPSPlus @ 1.1.0 (required: mikalhart/TinyGPSPlus @ 1.1.0)
