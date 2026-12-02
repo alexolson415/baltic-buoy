@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Doc ID** | BB-LOG-001 |
-| **Revision** | Rev B |
+| **Revision** | Rev C |
 | **Project** | Baltic Buoy |
 | **Scope** | BB-BUP step "Set up the firmware repo" and the Ubuntu workstation it depends on |
 | **Period covered** | 18 Oct 2026 – 1 Dec 2026 (one chat thread, seven working sessions) |
@@ -126,7 +126,19 @@
 - Issued BB-LOG-001 Rev A, then received BB-LOG-002 Rev A and its handover from the GitHub/SSH thread.
 - Numbering confirmed: **BB-LOG-001** is this thread and **BB-LOG-002** is the GitHub/SSH thread. 002's provisional number stands.
 - Reconciled the two threads and found that **this thread's walkthrough was written without BB-FW Rev A** (a Claude Doc dated 3 Nov 2026). It therefore diverged from BB-FW on the platform source, environment naming, `.gitignore` location, dependency record and tag scheme. These divergences are BB-LOG-002 handover D-2 to D-5 and are carried here as O-11 to O-15.
-- Identified a **sequencing defect** in the handover's next action "Tag `bb-tst-002-r1` after a clean build and flash". `fw_version.py` reads `git describe` at build time, so a tag created after the build never appears in the banner. Required order: commit → clean tree → **tag → build and flash** → banner shows the tag → record.
+- Identified a **sequencing defect** in the handover's next action "Tag `bb-tst-002-r1` after a clean build and flash". `fw_version.py` reads `git describe` at build time, so a tag created after the build never appears in the banner. Required order: commit → clean tree → **tag → build and flash** → banner shows the tag → record. *(Rev C: BB-FW Rev A Step 7 already had the correct order, tag then rebuild. The defect was only in the handover's summary.)*
+- **Rev C:** operator decided P-1 to P-5, all Option A. BB-FW Rev A was then read in full (it had been located as a claude.ai Doc) and issued as **BB-FW Rev B** (Markdown, for `docs/procedures/`).
+- **Rev C:** P-3 was refined on reading BB-FW. Its environments are *program × board*, so names are now `BOARD-PROGRAM` (`c3-bringup-esp32`, `c6-bringup-esp32`): still board-named, as decided, plus the program.
+- **Rev C:** BB-FW defines a per-program source layout (`src/bringup-esp32/`), a richer first program that prints chip model and MAC, a root `.gitignore` with `secrets.h`, and generated `DEPENDENCIES.txt`. The as-built repo differs on all of these. A one-time migration is defined in BB-FW Rev B §5a and must be done before the first tagged test.
+
+**Decisions made (1 Dec 2026, operator)**
+| # | Decision |
+|---|---|
+| P-1 | BB-FW is the controlling procedure (now Rev B) |
+| P-2 | Platform from the PlatformIO registry, `platformio/espressif32@8.0.0` |
+| P-3 | Environments named `BOARD-PROGRAM` (refined, see above) |
+| P-4 | Firmware version tags `fw-vMAJOR.MINOR.PATCH`; test records cite the tag |
+| P-5 | `.gitignore` at the repo root |
 
 **Decisions pending (operator)**
 | # | Question | Recommendation from this thread | Basis |
@@ -166,8 +178,10 @@
 | O-8 | Prove OneWire on core 3.3.12 with a real DS18B20 | Open | BB-TST record |
 | O-9 | Add the USB-A to C data cable to the bench tooling list | Open | |
 | O-10 | Record the as-built configuration and MAC in the BOM and BB-001 traveler | Open | `firmware_components` exists; generated `DEPENDENCIES.txt` pending (O-13) |
-| O-11 | Decide P-1 to P-5, then issue BB-FW Rev A.1 or B | Open | Shared with BB-LOG-002 O-4, O-5, O-7, O-9 |
-| O-12 | Platform source (P-2) | Open | BB-LOG-002 O-7 |
+| O-11 | Decide P-1 to P-5, then issue BB-FW Rev B | **Closed** (Rev C) | BB-FW Rev B issued 1 Dec 2026; commit to `docs/procedures/` |
+| O-12 | Platform source (P-2) | **Closed** (Rev C) | Registry `espressif32@8.0.0` |
+| O-17 | Carry out the BB-FW Rev B §5a migration (root `.gitignore`, `src/bringup-esp32/`, `platformio.ini`, retire `firmware_components`, `DEPENDENCIES.txt`, `README.md`) | Open | Before the first tagged test |
+| O-18 | First C6 build: confirm `esp32-c6-devkitc-1` is in platform 8.0.0, and which USB port gives serial | Open | BB-FW Rev B Step 6 |
 | O-13 | Generate `DEPENDENCIES.txt` (`cd firmware && pio pkg list > DEPENDENCIES.txt`); retire or keep `firmware_components` | Open | BB-LOG-002 O-6 |
 | O-14 | Tag scheme (P-4), and fix the tag-after-build sequencing in the handover's next actions | Open | Before any tagged test |
 | O-15 | Create the `docs/` + `records/` layout and `README.md`; file BB-LOG-001 and BB-LOG-002 under `docs/session-logs/` | Open | BB-LOG-002 O-8 |
@@ -181,3 +195,4 @@
 |---|---|---|---|
 | A | 01 Dec 2026 | Initial issue, compiled from the firmware-bringup chat thread | AO |
 | B | 01 Dec 2026 | Merged with BB-LOG-002: corrected the unit identity to unconfirmed; added cross-references; closed O-1, O-4, O-6 on BB-LOG-002 evidence; added Session 7 (reconciliation, pending decisions P-1 to P-5, tag sequencing defect); added lessons 6–8 and O-11 to O-16 | AO |
+| C | 01 Dec 2026 | Recorded the operator's decisions P-1 to P-5 (all Option A) and the P-3 refinement (`BOARD-PROGRAM`); noted BB-FW Rev A Step 7 order was correct; BB-FW Rev B issued; closed O-11 and O-12; added O-17 (migration) and O-18 (C6 checks) | AO |

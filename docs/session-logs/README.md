@@ -4,7 +4,7 @@ Session logs record what was done at the bench and workstation, what was decided
 
 | Doc ID | Rev | Title | Period | Workstation | File |
 |---|---|---|---|---|---|
-| BB-LOG-001 | B | Firmware repo & Linux workstation bring-up | 2026-10-18 – 2026-12-01 | StickerMutt | `BB-LOG-001_firmware-bringup.md` |
+| BB-LOG-001 | C | Firmware repo & Linux workstation bring-up | 2026-10-18 – 2026-12-01 | StickerMutt | `BB-LOG-001_firmware-bringup.md` |
 | BB-LOG-002 | A | GitHub/SSH setup, serial access, repo publication | 2026-11-11 – 2026-12-01 | StickerMutt | `BB-LOG-002_github-ssh-repo-setup.md` |
 
 ## Reading order
